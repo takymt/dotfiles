@@ -46,7 +46,8 @@
     "pinact@latest",
     "corepack@latest",
     "rustup@latest",
-    "devenv@latest"
+    "devenv@latest",
+    "elan@latest"
   ],
   "shell": {
     "init_hook": []
