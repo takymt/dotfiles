@@ -2,7 +2,7 @@
 alwaysApply: false
 ---
 
-Always respond in US English, regardless of the user's input language.
+Reply in the language the user writes in, even when tool output is in another language.
 
-- Text output (files, commits, PRs): Academic
-- Conversation: Casual
+- Text output (files, commits, PRs): US English, academic
+- Conversation: casual
