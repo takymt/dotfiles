@@ -519,6 +519,44 @@
         }
       }
     },
+    "elan@latest": {
+      "last_modified": "2026-11-22T18:15:35Z",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#elan",
+      "source": "devbox-search",
+      "version": "4.3.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/m0p34l2zcsf7628432pp702i3ncjcgs9-elan-4.3.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/m0p34l2zcsf7628432pp702i3ncjcgs9-elan-4.3.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/yan7a16gyqd4nys2fk8ky7jz4g6xxgxv-elan-4.3.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/yan7a16gyqd4nys2fk8ky7jz4g6xxgxv-elan-4.3.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xksvf4vnlw3fbga4hs7y23f68ncgdlag-elan-4.3.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/xksvf4vnlw3fbga4hs7y23f68ncgdlag-elan-4.3.0"
+        }
+      }
+    },
     "eza@latest": {
       "last_modified": "2026-08-27T07:16:00Z",
       "resolved": "github:NixOS/nixpkgs/c27cdad491a991b11ed731760aa2ef8db0cb0410#eza",
