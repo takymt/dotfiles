@@ -1,0 +1,103 @@
+# Local-only files: design docs, notes, scratch work
+.local/
+*.local
+*.local.*
+
+# Nix
+result
+result-*
+repl-result-*
+
+# devenv / direnv
+.devenv*
+.direnv/
+.pre-commit-config.yaml
+
+# Secrets (keep these out even if a tool drops them here)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.age
+!*.enc.age
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*_ed25519
+*_ed25519.pub
+.netrc
+.npmrc
+.pypirc
+credentials
+credentials.json
+hosts.yml
+auth.json
+kubeconfig
+*.kubeconfig
+
+# Coding agents: runtime state, never config
+.claude/projects/
+.claude/todos/
+.claude/worktrees/
+.codex/sessions/
+.opencode/node_modules/
+.aider*
+
+# State written next to linked configs
+history.txt
+history.sqlite3*
+plugin.msgpackz
+.zsh_history
+.zcompdump*
+.netrwhist
+lazyvim.json.bak
+
+# Containers and VMs
+*.qcow2
+*.img
+*.iso
+*.sock
+
+# Build and language leftovers
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+target/
+dist/
+*.wasm
+*.cwasm
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.dmg
+*.pkg
+
+# Editors
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+Session.vim
+
+# Logs, temporary files, backups
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+*.orig
+*.rej
+*.before-nix-darwin
+*.hm-backup
+hyperfine-*.json
