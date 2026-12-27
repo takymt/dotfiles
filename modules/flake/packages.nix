@@ -1,6 +1,25 @@
 { config, inputs, ... }:
 let
-  overlay = final: _prev: {
+  overlay = final: prev: {
+    # macOS 27.3 requires 0.23.0-Beta. Drop once the lock includes it.
+    # https://github.com/NixOS/nixpkgs/pull/601806
+    aerospace =
+      let
+        version = "0.23.0-Beta";
+      in
+      if final.lib.versionAtLeast prev.aerospace.version version then
+        prev.aerospace
+      else
+        prev.aerospace.overrideAttrs (
+          finalAttrs: _: {
+            inherit version;
+            src = final.fetchzip {
+              url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${finalAttrs.version}/AeroSpace-v${finalAttrs.version}.zip";
+              hash = "sha256-4qrUipy0/Macwv6Pz3ByNPpT2m/kpl2kCj+QzeBvA44=";
+            };
+          }
+        );
+
     # Drop the local package once nixpkgs ships the Darwin app bundle.
     # https://github.com/NixOS/nixpkgs/pull/597185
     rex-terminal = final.callPackage ../../packages/rex-terminal/package.nix { };

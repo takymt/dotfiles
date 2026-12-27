@@ -39,7 +39,10 @@
           NSAutomaticQuoteSubstitutionEnabled = false;
           "com.apple.trackpad.scaling" = 0.6875;
         };
-        CustomUserPreferences.NSGlobalDomain.AppleICUForce12HourTime = true;
+        CustomUserPreferences.NSGlobalDomain = {
+          AppleICUForce12HourTime = true;
+          NSConvolutionOverride1 = 0.01; # window corner radius (0 is ignored)
+        };
       };
     };
 
@@ -62,7 +65,7 @@
     {
       home.file."Pictures/Screenshots/.keep".text = "";
 
-      # Replace "Move focus to next window" (27)
+      # Keep other shortcuts intact until Home Manager supports per-key dictionary updates.
       home.activation.nextWindowShortcut = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 27 ${lib.escapeShellArg nextWindow}
       '';

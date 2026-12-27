@@ -10,12 +10,14 @@ in
       darwin.nix
       darwin.packages
       darwin.rex
+      darwin.sketchybar
       darwin.user
       darwin.zsh
       {
         nixpkgs.hostPlatform = "aarch64-darwin";
         system.stateVersion = 7;
         home-manager.users.${username}.imports = [
+          homeManager.aerospace
           homeManager.carapace
           homeManager.claude-code
           homeManager.codex
@@ -36,6 +38,7 @@ in
           homeManager.opencode
           homeManager.rex
           homeManager.ripgrep
+          homeManager.sketchybar
           homeManager.ssh
           homeManager.starship
           homeManager.tlrc
