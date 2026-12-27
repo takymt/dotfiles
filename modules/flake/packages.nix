@@ -24,6 +24,10 @@ let
     # https://github.com/NixOS/nixpkgs/pull/597185
     rex-terminal = final.callPackage ../../packages/rex-terminal/package.nix { };
 
+    # Stripping invalidates Zoom's signature. Drop once nixpkgs skips it on Darwin.
+    # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/zo/zoom-us/package.nix
+    zoom-us = prev.zoom-us.overrideAttrs { dontStrip = true; };
+
     # Coding agents come from llm-agents.
     inherit (inputs.llm-agents.packages.${final.stdenv.hostPlatform.system})
       chatgpt
@@ -44,6 +48,8 @@ let
     "google-chrome"
     "rex-terminal"
     "vscode"
+    "whatsapp-for-mac"
+    "zoom"
   ];
   nixpkgsConfig.allowUnfreePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) unfree;
 in

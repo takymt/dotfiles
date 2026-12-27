@@ -6,7 +6,9 @@ in
 {
   flake.darwinConfigurations.mac = inputs.nix-darwin.lib.darwinSystem {
     modules = [
+      darwin.line
       darwin.macos
+      darwin.mas
       darwin.nix
       darwin.packages
       darwin.rex
@@ -47,8 +49,10 @@ in
           homeManager.starship
           homeManager.tlrc
           homeManager.vscode
+          homeManager.whatsapp
           homeManager.xdg
           homeManager.yazi
+          homeManager.zoom
           homeManager.zoxide
           homeManager.zsh
         ];
