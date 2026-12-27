@@ -31,6 +31,7 @@ in
           homeManager.lazygit
           homeManager.neovim
           homeManager.nushell
+          homeManager.opencode
           homeManager.rex
           homeManager.ripgrep
           homeManager.ssh
