@@ -17,6 +17,7 @@ in
         home-manager.users.${username}.imports = [
           homeManager.carapace
           homeManager.claude-code
+          homeManager.codex
           homeManager.deno
           homeManager.devenv
           homeManager.fzf
