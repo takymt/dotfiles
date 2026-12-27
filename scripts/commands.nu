@@ -9,10 +9,10 @@ def "main check" [] {
     ^devenv tasks run check
 }
 
-def "main update" [] {
+def "main update" [...inputs: string] {
     cd $root
-    ^nix flake update
-    ^devenv update
+    ^nix flake update ...$inputs
+    if ($inputs | is-empty) { ^devenv update }
 }
 
 def "main audit" [--json] {
@@ -21,6 +21,8 @@ def "main audit" [--json] {
 
     print "## Login PATH entries from neither Nix nor macOS"
     print ($report.path | str join (char nl))
+    print "## Nushell PATH entries from neither Nix nor macOS"
+    print ($report.nushell_path | str join (char nl))
     print "## Non-Apple applications"
     print $report.apps
     print "## Homebrew"
@@ -31,20 +33,26 @@ def "main audit" [--json] {
     print ($report.local_bin | str join (char nl))
 }
 
-def "main diff" [] {
+def build-system [] {
     cd $root
-    ^nix build '.#darwinConfigurations.mac.system' --out-link result
+    ^nix build '.#darwinConfigurations.mac.system' --out-link result --print-out-paths | lines | first
+}
+
+def "main diff" [] {
+    show-diff (build-system)
+}
+
+def show-diff [system: path] {
+    cd $root
 
     if ("/run/current-system" | path exists) {
-        ^nix store diff-closures /run/current-system ./result
+        ^nix store diff-closures /run/current-system $system
     } else {
         print "Nothing activated yet, so there is no generation to compare."
         print "Commands in the user environment:"
-        let home = (
-            ^nix eval --raw $".#darwinConfigurations.mac.config.home-manager.users.(^id -un).home.path"
-        )
+        let bin = $system | path join etc profiles per-user (^id -un) bin
         print (
-            ls -s ($home | path join bin)
+            ls -s $bin
             | get name
             | sort
             | str join (char nl)
@@ -66,9 +74,12 @@ def confirm [prompt: string] {
 def "main switch" [] {
     require-terminal
     cd $root
-    main diff
+    let system = (build-system)
+    show-diff $system
     confirm "Activate?"
-    ^sudo ./result/sw/bin/darwin-rebuild switch --flake '.#mac'
+    # Mirror darwin-rebuild switch using the exact output reviewed above.
+    ^sudo -H /nix/var/nix/profiles/default/bin/nix-env -p /nix/var/nix/profiles/system --set $system
+    ^sudo -H ($system | path join sw bin darwin-rebuild) activate
 }
 
 def "main rollback" [] {

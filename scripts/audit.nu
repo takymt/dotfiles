@@ -1,7 +1,8 @@
-# Ask a clean login zsh so the active project cannot skew the PATH.
-def unmanaged-path [] {
+# Start outside the project and discard the calling devenv environment.
+def unmanaged-path [command: string] {
+    cd $env.HOME
     let profile = $env.HOME | path join .nix-profile bin
-    ^/usr/bin/env -i $"HOME=($env.HOME)" $"USER=($env.USER)" TERM=dumb /bin/zsh -lic 'print -rl -- $path' e> /dev/null
+    ^/usr/bin/env -i $"HOME=($env.HOME)" $"USER=($env.USER)" TERM=dumb /bin/zsh -lc $command
     | lines
     | uniq
     | sort
@@ -25,7 +26,8 @@ def applications [] {
 
 export def main [] {
     {
-        path: (unmanaged-path)
+        path: (unmanaged-path 'print -rl -- $path')
+        nushell_path: (unmanaged-path "exec nu -i -c '$env.PATH | str join (char nl)'")
         apps: (applications)
         homebrew: {
             formulae: (glob /opt/homebrew/Cellar/* | length)

@@ -16,6 +16,7 @@ in
       deadnix.enable = true;
       statix.enable = true;
     };
+    # Switch to programs.nufmt.enable once treefmt-nix ships the formatter.
     # https://github.com/numtide/treefmt-nix/pull/510
     config.settings.formatter.nufmt = {
       command = "${pkgs.nufmt}/bin/nufmt";
@@ -49,6 +50,6 @@ in
     dot-audit = command "audit" "List what lives outside this configuration";
     dot-switch = command "switch" "Review changes, then activate";
     dot-rollback = command "rollback" "Go back one generation";
-    dot-update = command "update" "Update flake.lock and devenv.lock";
+    dot-update = command "update" "Update flake.lock and devenv.lock, or only the named flake inputs";
   };
 }
