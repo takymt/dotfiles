@@ -15,7 +15,19 @@
     };
 
   flake.modules.homeManager.rex =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      skill = pkgs.runCommand "rex-skill" { nativeBuildInputs = [ config.programs.rex.package ]; } ''
+        export HOME=$TMPDIR
+        rex skill setup --agent codex
+        cp -r $HOME/.agents/skills/rex $out
+      '';
+    in
     {
       imports = [ inputs.rex.homeManagerModules.default ];
 
@@ -26,6 +38,11 @@
         '';
       };
       home.packages = [ pkgs.rex-terminal ];
+
+      home.file = {
+        ".agents/skills/rex".source = skill;
+        ".claude/skills/rex".source = skill;
+      };
 
       programs.nushell.extraConfig = lib.mkAfter ''
         if ($env.REX_BIN_DIR? | is-not-empty) {
