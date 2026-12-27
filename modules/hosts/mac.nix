@@ -20,6 +20,7 @@ in
           homeManager.codex
           homeManager.deno
           homeManager.devenv
+          homeManager.elan
           homeManager.fd
           homeManager.fzf
           homeManager.ghq
