@@ -7,8 +7,7 @@ let
     zeno-zsh = final.callPackage ../../packages/zeno-zsh/package.nix { };
 
     # devenv: https://github.com/NixOS/nixpkgs/issues/606560
-    # nixd: https://github.com/NixOS/nixpkgs/pull/606829
-    inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv nixd;
+    inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv;
   };
   unfree = [
     "claude-code"
