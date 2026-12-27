@@ -21,7 +21,6 @@
     "~/.config/gcloud/credentials.db"
     "~/.kube/config"
     "~/.docker/config.json"
-    "~/.config/gh/hosts.yml"
     "~/.codex/auth.json"
     "~/.claude/.credentials.json"
     "~/.git-credentials"
