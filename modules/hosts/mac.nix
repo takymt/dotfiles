@@ -6,6 +6,7 @@ in
 {
   flake.darwinConfigurations.mac = inputs.nix-darwin.lib.darwinSystem {
     modules = [
+      darwin.macos
       darwin.nix
       darwin.packages
       darwin.rex
@@ -29,6 +30,7 @@ in
           homeManager.hyperfine
           homeManager.language-servers
           homeManager.lazygit
+          homeManager.macos
           homeManager.neovim
           homeManager.nushell
           homeManager.opencode
