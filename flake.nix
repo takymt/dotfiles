@@ -18,6 +18,11 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      # Following our nixpkgs would miss numtide's prebuilt packages.
+      inputs.flake-parts.follows = "flake-parts";
+    };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     cursor-plugins = {
       url = "github:cursor/plugins";

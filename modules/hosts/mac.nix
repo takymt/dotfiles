@@ -19,7 +19,9 @@ in
         home-manager.users.${username}.imports = [
           homeManager.aerospace
           homeManager.carapace
+          homeManager.chatgpt
           homeManager.claude-code
+          homeManager.claude-desktop
           homeManager.codex
           homeManager.deno
           homeManager.devenv
@@ -29,6 +31,8 @@ in
           homeManager.ghq
           homeManager.git
           homeManager.google-chrome
+          homeManager.grok
+          homeManager.grok-bot
           homeManager.hyperfine
           homeManager.language-servers
           homeManager.lazygit

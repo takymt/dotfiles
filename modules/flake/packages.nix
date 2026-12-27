@@ -24,13 +24,23 @@ let
     # https://github.com/NixOS/nixpkgs/pull/597185
     rex-terminal = final.callPackage ../../packages/rex-terminal/package.nix { };
 
+    # Coding agents come from llm-agents.
+    inherit (inputs.llm-agents.packages.${final.stdenv.hostPlatform.system})
+      chatgpt
+      claude-code
+      claude-desktop
+      codex
+      grok
+      grok-bot
+      opencode
+      ;
+
     # nixComponents_git pulls in incompatible libgit2 2.x. Drop the stable input
     # when the lock includes upstream's switch to nixComponents_2_35.
     # https://github.com/NixOS/nixpkgs/issues/606560
     inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv;
   };
   unfree = [
-    "claude-code"
     "google-chrome"
     "rex-terminal"
     "vscode"

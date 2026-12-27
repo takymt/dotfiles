@@ -3,7 +3,17 @@
 {
   flake.modules.darwin.nix = {
     imports = [ inputs.determinate.darwinModules.default ];
-    determinateNix.enable = true;
+    determinateNix = {
+      enable = true;
+
+      # Prebuilt packages for llm-agents.nix
+      customSettings = {
+        extra-substituters = [ "https://cache.numtide.com" ];
+        extra-trusted-public-keys = [
+          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        ];
+      };
+    };
 
     # Allow nix-darwin to back up the installer's default config.
     environment.etc."nix/nix.custom.conf".knownSha256Hashes = [
