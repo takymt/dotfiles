@@ -42,7 +42,6 @@ in
           homeManager.vscode
           homeManager.xdg
           homeManager.yazi
-          homeManager.zeno
           homeManager.zoxide
           homeManager.zsh
         ];

@@ -12,30 +12,13 @@
         enableNushellIntegration = false;
       };
 
+      # Restore the standard integration when the hook skips non-project directories.
       # https://github.com/cachix/devenv/issues/3367
       programs.nushell.extraConfig = ''
-        let previous_hooks = $env.config.hooks.pre_prompt
+        use ${./devenv.nu} guard-devenv
+        let before_devenv = $env.config.hooks.pre_prompt
         source ${hook}
-
-        def has-devenv-project [] {
-          mut dir = $env.PWD
-          loop {
-            if ($dir | path join devenv.nix | path exists) { return true }
-            let parent = ($dir | path dirname)
-            if $parent == $dir { return false }
-            $dir = $parent
-          }
-        }
-
-        # Replace only the registration added by the generated hook.
-        $env.config.hooks.pre_prompt = ($previous_hooks | append {||
-          if ("DEVENV_ROOT" in $env) or (has-devenv-project) {
-            _devenv_hook
-          } else {
-            $env._DEVENV_HOOK_ACTIVATED = ""
-            $env._DEVENV_HOOK_UNTRUSTED = ""
-          }
-        })
+        guard-devenv $before_devenv
       '';
     };
 }

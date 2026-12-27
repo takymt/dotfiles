@@ -4,12 +4,11 @@
     { config, lib, ... }:
     let
       homeConfig = config.home-manager.users.${config.system.primaryUser};
-      loginShell = "/bin/zsh";
-      interactiveShell = lib.getExe homeConfig.programs.nushell.package;
+      login = import ../shell/_login.nix lib homeConfig.programs.nushell.package;
     in
     {
       system.defaults.CustomUserPreferences."com.superlogical.rex" = {
-        "Workspace.terminalStartupCommand" = ''${loginShell} -l -c "exec ${interactiveShell}"'';
+        "Workspace.terminalStartupCommand" = lib.escapeShellArgs ([ login.path ] ++ login.args);
         "rex.client.remoteControl" = true;
       };
     };

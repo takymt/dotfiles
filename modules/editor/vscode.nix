@@ -35,14 +35,9 @@
             "workbench.startupEditor" = "none";
 
             "terminal.integrated.defaultProfile.osx" = "nushell";
-            "terminal.integrated.profiles.osx".nushell = {
-              path = "/bin/zsh";
-              args = [
-                "-l"
-                "-c"
-                "exec ${lib.getExe config.programs.nushell.package}"
-              ];
-            };
+            "terminal.integrated.profiles.osx".nushell =
+              import ../shell/_login.nix lib
+                config.programs.nushell.package;
           };
         };
       };
