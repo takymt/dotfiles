@@ -24,6 +24,7 @@ in
           homeManager.fzf
           homeManager.ghq
           homeManager.git
+          homeManager.google-chrome
           homeManager.hyperfine
           homeManager.language-servers
           homeManager.lazygit

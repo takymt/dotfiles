@@ -12,6 +12,7 @@ let
   };
   unfree = [
     "claude-code"
+    "google-chrome"
     "rex-terminal"
   ];
   nixpkgsConfig.allowUnfreePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) unfree;
