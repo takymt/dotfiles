@@ -22,6 +22,7 @@ in
           homeManager.ghq
           homeManager.git
           homeManager.hyperfine
+          homeManager.language-servers
           homeManager.lazygit
           homeManager.neovim
           homeManager.nushell

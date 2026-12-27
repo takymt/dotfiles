@@ -6,8 +6,9 @@ let
 
     zeno-zsh = final.callPackage ../../packages/zeno-zsh/package.nix { };
 
-    # https://github.com/NixOS/nixpkgs/issues/606560
-    inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv;
+    # devenv: https://github.com/NixOS/nixpkgs/issues/606560
+    # nixd: https://github.com/NixOS/nixpkgs/pull/606829
+    inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv nixd;
   };
   unfree = [ "rex-terminal" ];
   nixpkgsConfig.allowUnfreePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) unfree;
