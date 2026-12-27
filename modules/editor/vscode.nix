@@ -17,6 +17,7 @@
             github.github-vscode-theme
             jnoortheen.nix-ide
             leanprover.lean4
+            thenuprojectcontributors.vscode-nushell-lang
           ];
           userSettings = {
             "chat.disableAIFeatures" = true;
@@ -28,6 +29,8 @@
 
             "nix.enableLanguageServer" = true;
             "nix.serverPath" = lib.getExe pkgs.nixd;
+
+            "nushellLanguageServer.nushellExecutablePath" = lib.getExe config.programs.nushell.package;
 
             "telemetry.telemetryLevel" = "off";
 
