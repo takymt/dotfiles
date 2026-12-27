@@ -15,6 +15,7 @@
           enableExtensionUpdateCheck = false;
           extensions = with pkgs.vscode-extensions; [
             github.github-vscode-theme
+            jnoortheen.nix-ide
             leanprover.lean4
           ];
           userSettings = {
@@ -24,6 +25,9 @@
             "explorer.confirmDragAndDrop" = false;
             "explorer.confirmPasteNative" = false;
             "git.enableSmartCommit" = true;
+
+            "nix.enableLanguageServer" = true;
+            "nix.serverPath" = lib.getExe pkgs.nixd;
 
             "telemetry.telemetryLevel" = "off";
 
