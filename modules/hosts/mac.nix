@@ -20,6 +20,7 @@ in
           homeManager.codex
           homeManager.deno
           homeManager.devenv
+          homeManager.fd
           homeManager.fzf
           homeManager.ghq
           homeManager.git
@@ -29,6 +30,7 @@ in
           homeManager.neovim
           homeManager.nushell
           homeManager.rex
+          homeManager.ripgrep
           homeManager.ssh
           homeManager.starship
           homeManager.tlrc
