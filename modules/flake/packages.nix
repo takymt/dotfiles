@@ -10,7 +10,10 @@ let
     # nixd: https://github.com/NixOS/nixpkgs/pull/606829
     inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv nixd;
   };
-  unfree = [ "rex-terminal" ];
+  unfree = [
+    "claude-code"
+    "rex-terminal"
+  ];
   nixpkgsConfig.allowUnfreePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) unfree;
 in
 {

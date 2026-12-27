@@ -19,6 +19,10 @@
     };
     import-tree.url = "github:denful/import-tree";
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    cursor-plugins = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

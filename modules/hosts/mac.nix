@@ -16,6 +16,7 @@ in
         system.stateVersion = 7;
         home-manager.users.${username}.imports = [
           homeManager.carapace
+          homeManager.claude-code
           homeManager.deno
           homeManager.devenv
           homeManager.fzf
