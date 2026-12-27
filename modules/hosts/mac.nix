@@ -1,0 +1,40 @@
+{ config, inputs, ... }:
+let
+  inherit (config.dotfiles.user) username;
+  inherit (config.flake.modules) darwin homeManager;
+in
+{
+  flake.darwinConfigurations.mac = inputs.nix-darwin.lib.darwinSystem {
+    modules = [
+      darwin.nix
+      darwin.packages
+      darwin.rex
+      darwin.user
+      darwin.zsh
+      {
+        nixpkgs.hostPlatform = "aarch64-darwin";
+        system.stateVersion = 7;
+        home-manager.users.${username}.imports = [
+          homeManager.carapace
+          homeManager.deno
+          homeManager.devenv
+          homeManager.fzf
+          homeManager.ghq
+          homeManager.git
+          homeManager.hyperfine
+          homeManager.lazygit
+          homeManager.neovim
+          homeManager.nushell
+          homeManager.rex
+          homeManager.ssh
+          homeManager.starship
+          homeManager.tlrc
+          homeManager.xdg
+          homeManager.zeno
+          homeManager.zoxide
+          homeManager.zsh
+        ];
+      }
+    ];
+  };
+}
