@@ -6,7 +6,7 @@ def main [] { help main }
 
 def "main check" [] {
     cd $root
-    ^devenv tasks run dot
+    ^devenv tasks run check
 }
 
 def "main update" [] {
@@ -40,8 +40,15 @@ def "main diff" [] {
     } else {
         print "Nothing activated yet, so there is no generation to compare."
         print "Commands in the user environment:"
-        let home = (^nix eval --raw $".#darwinConfigurations.mac.config.home-manager.users.(^id -un).home.path")
-        print (ls -s ($home | path join bin) | get name | sort | str join (char nl))
+        let home = (
+            ^nix eval --raw $".#darwinConfigurations.mac.config.home-manager.users.(^id -un).home.path"
+        )
+        print (
+            ls -s ($home | path join bin)
+            | get name
+            | sort
+            | str join (char nl)
+        )
     }
 }
 

@@ -16,6 +16,11 @@ in
       deadnix.enable = true;
       statix.enable = true;
     };
+    # https://github.com/numtide/treefmt-nix/pull/510
+    config.settings.formatter.nufmt = {
+      command = "${pkgs.nufmt}/bin/nufmt";
+      includes = [ "*.nu" ];
+    };
   };
 
   git-hooks.hooks.conventional-commit = {
@@ -25,12 +30,17 @@ in
   };
 
   tasks = {
-    "dot:format".exec = "treefmt --ci";
-    "dot:nu-check" = {
+    "check:format".exec = "treefmt --ci";
+    "check:nu" = {
       package = pkgs.nushell;
-      exec = "nu-check --debug ($env.DEVENV_ROOT | path join scripts commands.nu) | ignore";
+      exec = ''
+        for file in (glob ($env.DEVENV_ROOT | path join **/*.nu)) {
+          print $file
+          nu-check --debug $file
+        }
+      '';
     };
-    "dot:nix-eval".exec = ''nix eval --raw "$DEVENV_ROOT#darwinConfigurations.mac.system.drvPath"'';
+    "check:nix".exec = ''nix eval --raw "$DEVENV_ROOT#darwinConfigurations.mac.system.drvPath"'';
   };
 
   scripts = {

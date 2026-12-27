@@ -1,6 +1,6 @@
 # Ask a clean login zsh so the active project cannot skew the PATH.
 def unmanaged-path [] {
-    let profile = ($env.HOME | path join .nix-profile bin)
+    let profile = $env.HOME | path join .nix-profile bin
     ^/usr/bin/env -i $"HOME=($env.HOME)" $"USER=($env.USER)" TERM=dumb /bin/zsh -lic 'print -rl -- $path' e> /dev/null
     | lines
     | uniq
@@ -15,7 +15,7 @@ def applications [] {
     | append (glob ~/Applications/*.app)
     | sort
     | each {|app|
-        let contents = ($app | path join Contents)
+        let contents = $app | path join Contents
         let id = (^defaults read ($contents | path join Info) CFBundleIdentifier | complete)
         if ($id.stdout | str starts-with "com.apple.") { return null }
         let framework = (^find $contents -maxdepth 6 -name 'Electron Framework.framework' -print -quit | complete)
