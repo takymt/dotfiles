@@ -35,6 +35,7 @@ in
           homeManager.ssh
           homeManager.starship
           homeManager.tlrc
+          homeManager.vscode
           homeManager.xdg
           homeManager.yazi
           homeManager.zeno
