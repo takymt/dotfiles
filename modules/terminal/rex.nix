@@ -8,8 +8,10 @@
       interactiveShell = lib.getExe homeConfig.programs.nushell.package;
     in
     {
-      system.defaults.CustomUserPreferences."com.superlogical.rex"."Workspace.terminalStartupCommand" =
-        ''${loginShell} -l -c "exec ${interactiveShell}"'';
+      system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+        "Workspace.terminalStartupCommand" = ''${loginShell} -l -c "exec ${interactiveShell}"'';
+        "rex.client.remoteControl" = true;
+      };
     };
 
   flake.modules.homeManager.rex =
@@ -17,7 +19,12 @@
     {
       imports = [ inputs.rex.homeManagerModules.default ];
 
-      programs.rex.enable = true;
+      programs.rex = {
+        enable = true;
+        config = ''
+          rex.bind("cmd+shift+space", "client.visibility.toggle")
+        '';
+      };
       home.packages = [ pkgs.rex-terminal ];
 
       programs.nushell.extraConfig = lib.mkAfter ''
