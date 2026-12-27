@@ -18,6 +18,12 @@ in
     };
   };
 
+  git-hooks.hooks.conventional-commit = {
+    enable = true;
+    stages = [ "commit-msg" ];
+    entry = "${pkgs.nushell}/bin/nu scripts/commit-msg.nu";
+  };
+
   tasks = {
     "dot:format".exec = "treefmt --ci";
     "dot:nu-check" = {
