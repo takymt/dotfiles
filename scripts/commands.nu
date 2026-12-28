@@ -55,7 +55,7 @@ def "main vulns" [] {
                 score: ($package.cvssv3_basescore | get -o $cve)
                 package: $package.name
                 cve: $cve
-                description: ($package.description | get -o $cve | default "" | str substring 0..<80)
+                description: ($package.description | get -o $cve | default "" | str substring --grapheme-clusters 0..<80)
             }
         }
     }
