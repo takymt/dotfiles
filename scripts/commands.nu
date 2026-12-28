@@ -33,6 +33,50 @@ def "main audit" [--json] {
     print ($report.local_bin | str join (char nl))
 }
 
+# Matches are by name and version, so expect false ones.
+def "main vulns" [] {
+    print -e "Scanning the active system. The first run downloads the NVD data."
+    let scan = (^vulnix --closure --json /run/current-system | complete)
+
+    # vulnix exits with 2 for findings and for its own errors alike.
+    if ($scan.stdout | is-empty) {
+        print -e $scan.stderr
+        exit 1
+    }
+
+    $scan.stdout
+    | from json
+    | each {|package|
+        let patched = (patched-cves $package.derivation)
+        $package.affected_by
+        | where $it not-in $patched
+        | each {|cve|
+            {
+                score: ($package.cvssv3_basescore | get -o $cve)
+                package: $package.name
+                cve: $cve
+                description: ($package.description | get -o $cve | default "" | str substring 0..<80)
+            }
+        }
+    }
+    | flatten
+    | sort-by {|row| $row.score | default (-1) } --reverse
+}
+
+# vulnix 1.12.5 misses patches set through __structuredAttrs.
+# Drop this once https://github.com/nix-community/vulnix/pull/185 is released.
+def patched-cves [derivation: path] {
+    open --raw $derivation
+    # The .drv embeds structured attributes as a quoted JSON string.
+    | parse --regex '\("__json",(?<attrs>"(?:[^"\\]|\\.)*")\)'
+    | get attrs
+    | each {|attrs| $attrs | from json | from json | get -o patches | default [] }
+    | flatten
+    | parse --regex '(?i)(?<cve>CVE-\d{4}-\d+)'
+    | get cve
+    | str uppercase
+}
+
 def build-system [] {
     cd $root
     ^nix build '.#darwinConfigurations.mac.system' --out-link result --print-out-paths | lines | first

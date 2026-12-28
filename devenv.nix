@@ -10,6 +10,7 @@ in
   packages = [
     pkgs.gitleaks
     pkgs.nushell
+    pkgs.vulnix
   ];
 
   treefmt = {
@@ -63,6 +64,7 @@ in
     dot-check = command "check" "Check formatting, lint and evaluate the flake";
     dot-diff = command "diff" "Build and show changes against the current generation";
     dot-audit = command "audit" "List what lives outside this configuration";
+    dot-vulns = command "vulns" "List known vulnerabilities in the active system";
     dot-switch = command "switch" "Review changes, then activate";
     dot-rollback = command "rollback" "Go back one generation";
     dot-update = command "update" "Update flake.lock and devenv.lock, or only the named flake inputs";
