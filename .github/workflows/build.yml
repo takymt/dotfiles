@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  schedule:
+    - cron: "23 6 * * 2" # Tuesday, after Dependabot's Monday updates
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+      - name: Build the system
+        run: nix build .#darwinConfigurations.mac.system --print-build-logs
+      - name: Load the Nushell config
+        run: |
+          user=result/etc/profiles/per-user/takuto-yamamoto
+          files=$(nix build .#darwinConfigurations.mac.config.home-manager.users.takuto-yamamoto.home-files --no-link --print-out-paths)
+          "$user/bin/nu" --env-config "$files/.config/nushell/env.nu" --config "$files/.config/nushell/config.nu" --commands 'version | get version'
