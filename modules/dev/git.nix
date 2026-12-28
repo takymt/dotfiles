@@ -81,16 +81,9 @@ in
               instructionFormat = "%s [%an]";
             };
 
-            hook = {
-              checkDiff = {
-                event = "pre-commit";
-                command = "git diff --cached --check";
-              };
-
-              gitleaks = {
-                event = "pre-commit";
-                command = "${pkgs.gitleaks}/bin/gitleaks git --pre-commit --staged --redact --no-banner --log-level warn --verbose";
-              };
+            hook.gitleaks = {
+              event = "pre-commit";
+              command = "${pkgs.gitleaks}/bin/gitleaks git --pre-commit --staged --redact --no-banner --log-level warn --verbose";
             };
 
             core = {

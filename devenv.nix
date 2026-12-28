@@ -7,7 +7,10 @@ let
   };
 in
 {
-  packages = [ pkgs.nushell ];
+  packages = [
+    pkgs.gitleaks
+    pkgs.nushell
+  ];
 
   treefmt = {
     enable = true;
@@ -24,23 +27,34 @@ in
     };
   };
 
-  git-hooks.hooks.conventional-commit = {
-    enable = true;
-    stages = [ "commit-msg" ];
-    entry = "${pkgs.nushell}/bin/nu scripts/commit-msg.nu";
+  git-hooks.hooks = {
+    treefmt.enable = true;
+    actionlint.enable = true;
+    gitleaks.enable = true;
+    check-diff = {
+      enable = true;
+      entry = "git diff --cached --check";
+      pass_filenames = false;
+    };
+    check-nu = {
+      enable = true;
+      files = "\\.nu$";
+      entry = "${pkgs.nushell}/bin/nu scripts/check-nu.nu";
+    };
+    conventional-commit = {
+      enable = true;
+      stages = [ "commit-msg" ];
+      entry = "${pkgs.nushell}/bin/nu scripts/commit-msg.nu";
+    };
   };
+
+  # This repo's gitleaks hook replaces the global one from modules/dev/git.nix.
+  enterShell = ''git -C "$DEVENV_ROOT" config set --local hook.gitleaks.enabled false'';
 
   tasks = {
     "check:format".exec = "treefmt --ci";
-    "check:nu" = {
-      package = pkgs.nushell;
-      exec = ''
-        for file in (glob ($env.DEVENV_ROOT | path join **/*.nu)) {
-          print $file
-          nu-check --debug $file
-        }
-      '';
-    };
+    "check:nu".exec = ''nu "$DEVENV_ROOT/scripts/check-nu.nu"'';
+    "check:secrets".exec = ''gitleaks git --redact --no-banner "$DEVENV_ROOT"'';
     "check:nix".exec = ''nix eval --raw "$DEVENV_ROOT#darwinConfigurations.mac.system.drvPath"'';
   };
 
