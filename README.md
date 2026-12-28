@@ -23,3 +23,11 @@ Apps installed through [`mas`](https://github.com/mas-cli/mas)
 (e.g., LINE) require an App Store account. Their versions are
 outside the Nix closure, so neither `dot-diff` nor `dot-rollback`
 covers them. Manage App Store updates separately.
+
+## Author
+
+Takuto Oishi (a.k.a. tarte)
+
+## License
+
+[MIT](LICENSE)
