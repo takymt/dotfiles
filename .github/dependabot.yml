@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      nixpkgs:
+        patterns: [nixpkgs, nix-darwin, home-manager]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      auto:
+        update-types: [minor, patch]
+      manual:
+        update-types: [major]
+    commit-message:
+      prefix: ci

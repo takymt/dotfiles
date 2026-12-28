@@ -25,3 +25,25 @@ jobs:
       - run: nix shell --inputs-from . nixpkgs-stable#devenv nixpkgs#git -c devenv tasks run check
       - name: Lock files are up to date
         run: git diff --exit-code
+
+  auto-merge:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.base_ref == 'main' &&
+      (startsWith(github.head_ref, 'dependabot/nix/') ||
+       startsWith(github.head_ref, 'dependabot/github_actions/auto-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
