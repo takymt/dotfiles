@@ -14,18 +14,18 @@
     };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
+      url = "github:hercules-ci/flake-parts/main";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    import-tree.url = "github:denful/import-tree";
+    import-tree.url = "github:denful/import-tree/main";
     llm-agents = {
-      url = "github:numtide/llm-agents.nix";
+      url = "github:numtide/llm-agents.nix/main";
       # Following our nixpkgs would miss numtide's prebuilt packages.
       inputs.flake-parts.follows = "flake-parts";
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     cursor-plugins = {
-      url = "github:cursor/plugins";
+      url = "github:cursor/plugins/main";
       flake = false;
     };
   };
