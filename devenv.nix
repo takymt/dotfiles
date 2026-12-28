@@ -54,6 +54,11 @@ in
   enterShell = ''git -C "$DEVENV_ROOT" config set --local hook.gitleaks.enabled false'';
 
   tasks = {
+    "bench:startup".exec = ''nu "$DEVENV_ROOT/scripts/bench.nu" startup'';
+    "bench:prompt".exec = ''nu "$DEVENV_ROOT/scripts/bench.nu" prompt'';
+    "bench:command".exec = ''nu "$DEVENV_ROOT/scripts/bench.nu" command'';
+    "bench:devenv".exec = ''nu "$DEVENV_ROOT/scripts/bench.nu" devenv'';
+    "bench:environment".exec = ''nu "$DEVENV_ROOT/scripts/bench.nu" environment'';
     "check:format".exec = "treefmt --ci";
     "check:nu".exec = ''nu "$DEVENV_ROOT/scripts/check-nu.nu"'';
     "check:secrets".exec = ''gitleaks git --redact --no-banner "$DEVENV_ROOT"'';
