@@ -46,6 +46,7 @@ let
   };
   unfree = [
     "google-chrome"
+    "raycast"
     "rex-terminal"
     "vscode"
     "whatsapp-for-mac"

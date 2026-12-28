@@ -11,6 +11,7 @@ in
       darwin.mas
       darwin.nix
       darwin.packages
+      darwin.raycast
       darwin.rex
       darwin.sketchybar
       darwin.user
@@ -42,6 +43,7 @@ in
           homeManager.neovim
           homeManager.nushell
           homeManager.opencode
+          homeManager.raycast
           homeManager.rex
           homeManager.ripgrep
           homeManager.sketchybar
