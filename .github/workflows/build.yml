@@ -1,6 +1,8 @@
 name: Build
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 0 * * 1"
   workflow_dispatch:
@@ -15,9 +17,9 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: macos-latest
-    timeout-minutes: 60
+    # A cold build of devenv-static alone can take about 90 minutes locally.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,6 +29,10 @@ jobs:
           extra-conf: |
             extra-substituters = https://cache.numtide.com https://devenv.cachix.org
             extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
+      - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+        with:
+          use-gha-cache: enabled
+          use-flakehub: disabled
       - name: Build the system
         run: nix build .#darwinConfigurations.mac.system --print-build-logs
       - name: Load the Nushell config
