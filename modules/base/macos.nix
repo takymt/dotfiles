@@ -44,6 +44,16 @@
           NSConvolutionOverride1 = 0.01; # window corner radius (0 is ignored)
         };
       };
+
+      # Energy Mode: Automatic
+      system.activationScripts.postActivation.text = ''
+        /usr/bin/pmset -a lowpowermode 0
+      '';
+
+      power.sleep = {
+        display = 10;
+        computer = 60;
+      };
     };
 
   flake.modules.homeManager.macos =
