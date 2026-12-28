@@ -39,10 +39,8 @@ let
       opencode
       ;
 
-    # nixComponents_git pulls in incompatible libgit2 2.x. Drop the stable input
-    # when the lock includes upstream's switch to nixComponents_2_35.
-    # https://github.com/NixOS/nixpkgs/issues/606560
-    inherit (inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}) devenv;
+    # Use the static build to avoid unnecessary dynamic linking
+    devenv = inputs.devenv.packages.${final.stdenv.hostPlatform.system}.devenv-static;
   };
   unfree = [
     "google-chrome"
