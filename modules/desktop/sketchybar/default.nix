@@ -12,7 +12,7 @@
       sketchybar = lib.getExe config.programs.sketchybar.finalPackage;
       glyph = code: builtins.fromJSON ''"\u${code}"'';
 
-      inherit (import ./_workspaces.nix) ids definitions persistent;
+      inherit (import ../_workspaces.nix) ids definitions persistent;
       nu = lib.getExe config.programs.nushell.package;
       addWorkspace = id: ''
         sketchybar --add item workspace.${id} left \
@@ -65,11 +65,11 @@
               background.color=0xff9ece6a icon.drawing=off label.color=0xff1a1b26 label.padding_left=8 \
             --add item battery right \
             --subscribe battery power_source_change system_woke \
-            --set battery update_freq=120 script="${nu} --no-config-file ${./sketchybar/battery.nu}" \
+            --set battery update_freq=120 script="${nu} --no-config-file ${./battery.nu}" \
               background.color=0xff7aa2f7 icon.color=0xff1a1b26 label.color=0xff1a1b26 \
             --add item music right \
             --subscribe music music_change \
-            --set music icon="${glyph "f001"}" drawing=off padding_right=16 label.max_chars=40 script="${nu} --no-config-file ${./sketchybar/music.nu}"
+            --set music icon="${glyph "f001"}" drawing=off padding_right=16 label.max_chars=40 script="${nu} --no-config-file ${./music.nu}"
 
           sketchybar --update
         '';
