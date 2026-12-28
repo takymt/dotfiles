@@ -30,6 +30,7 @@ in
   git-hooks.hooks = {
     treefmt.enable = true;
     actionlint.enable = true;
+    zizmor.enable = true;
     gitleaks.enable = true;
     check-diff = {
       enable = true;
