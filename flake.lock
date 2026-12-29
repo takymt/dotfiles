@@ -193,7 +193,7 @@
       },
       "original": {
         "owner": "cachix",
-        "ref": "main",
+        "ref": "latest",
         "repo": "devenv",
         "type": "github"
       }
