@@ -55,6 +55,7 @@
     };
 
     shellAliases = {
+      finder = "^open .";
       ll = "ls -l";
       la = "ls -la";
       vi = "nvim";
