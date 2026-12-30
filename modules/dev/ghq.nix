@@ -1,9 +1,9 @@
 {
   flake.modules.homeManager.ghq =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       home.packages = [ pkgs.ghq ];
-      programs.git.settings.ghq.root = "~/repos";
+      programs.git.settings.ghq.root = "${config.home.homeDirectory}/repos";
 
       programs.nushell.extraConfig = ''
         def --env cdrepo [] {
