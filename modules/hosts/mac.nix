@@ -39,6 +39,7 @@ in
           homeManager.hyperfine
           homeManager.language-servers
           homeManager.lazygit
+          homeManager.line
           homeManager.macos
           homeManager.neovim
           homeManager.nushell
