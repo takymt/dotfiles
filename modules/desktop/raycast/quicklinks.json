@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Discord",
+    "link": "https://discord.com/channels/@me"
+  },
+  {
+    "name": "Slack",
+    "link": "https://app.slack.com/client"
+  },
+  {
+    "name": "Todoist",
+    "link": "https://app.todoist.com/app/inbox"
+  },
+  {
+    "name": "X",
+    "link": "https://x.com/home"
+  },
+  {
+    "name": "Zenn",
+    "link": "https://zenn.dev/"
+  },
+  {
+    "name": "Qiita",
+    "link": "https://qiita.com/"
+  },
+  {
+    "name": "YouTube",
+    "link": "https://www.youtube.com/"
+  },
+  {
+    "name": "Google Calendar",
+    "link": "https://calendar.google.com/"
+  },
+  {
+    "name": "takymt.hatenablog",
+    "link": "https://takymt.hatenablog.com/"
+  },
+  {
+    "name": "LinkedIn",
+    "link": "https://www.linkedin.com/feed/"
+  },
+  {
+    "name": "Book Meter",
+    "link": "https://bookmeter.com/home/"
+  },
+  {
+    "name": "Google Drive",
+    "link": "https://drive.google.com/drive/my-drive"
+  }
+]

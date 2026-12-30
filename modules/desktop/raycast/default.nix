@@ -9,11 +9,17 @@
     {
       home.packages = [ pkgs.raycast ];
 
+      xdg.configFile."raycast/quicklinks.json".source = ./quicklinks.json;
+
       launchd.agents.raycast = {
         enable = true;
         restartTriggers = [ pkgs.raycast ];
         config = {
-          Program = "${config.home.homeDirectory}/${config.targets.darwin.copyApps.directory}/Raycast.app/Contents/MacOS/Raycast";
+          ProgramArguments = [
+            "/usr/bin/open"
+            "-g"
+            "${config.home.homeDirectory}/${config.targets.darwin.copyApps.directory}/Raycast.app"
+          ];
           RunAtLoad = true;
         };
       };
