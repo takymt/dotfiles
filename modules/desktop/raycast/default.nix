@@ -5,11 +5,27 @@
   };
 
   flake.modules.homeManager.raycast =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      quicklinks = lib.importJSON ./quicklinks.json;
+      context = lib.escapeURL (builtins.toJSON quicklinks);
+      importURL = "raycast://extensions/raycast/quicklinks/import-quicklinks?context=${context}";
+    in
     {
       home.packages = [ pkgs.raycast ];
 
-      xdg.configFile."raycast/quicklinks.json".source = ./quicklinks.json;
+      xdg.configFile."raycast/quicklinks.json" = {
+        source = ./quicklinks.json;
+        onChange = ''
+          /usr/bin/open ${lib.escapeShellArg importURL} \
+            || warnEcho "Could not open Raycast Quicklinks import"
+        '';
+      };
 
       launchd.agents.raycast = {
         enable = true;
