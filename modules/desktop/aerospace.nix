@@ -1,15 +1,18 @@
 { lib, ... }:
 let
-  inherit (import ./_workspaces.nix) ids definitions persistent;
+  workspaces = import ./_workspaces.nix;
+  workspaceIds = builtins.attrNames workspaces;
+
   bindEach =
-    prefix: command: lib.genAttrs' ids (w: lib.nameValuePair "${prefix}-${w}" "${command} ${w}");
+    prefix: command:
+    lib.genAttrs' workspaceIds (w: lib.nameValuePair "${prefix}-${w}" "${command} ${w}");
+
   assignApps =
     workspace:
     map (app: {
       "if" = "test %{app-bundle-id} = ${app}";
       run = "move-node-to-workspace ${workspace}";
-    }) (definitions.${workspace}.apps or [ ]);
-
+    }) workspaces.${workspace}.apps;
 in
 {
   flake.modules.homeManager.aerospace =
@@ -23,8 +26,8 @@ in
         };
         settings = {
           config-version = 2;
-          persistent-workspaces = persistent;
-          on-window-detected = lib.concatMap assignApps ids;
+          persistent-workspaces = builtins.filter (id: workspaces.${id}.persistent) workspaceIds;
+          on-window-detected = lib.concatMap assignApps workspaceIds;
           mode.main.binding = {
             alt-h = "focus left";
             alt-j = "focus down";

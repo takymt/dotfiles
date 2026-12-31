@@ -12,12 +12,13 @@
       sketchybar = lib.getExe config.programs.sketchybar.finalPackage;
       glyph = code: builtins.fromJSON ''"\u${code}"'';
 
-      inherit (import ../_workspaces.nix) ids definitions persistent;
+      workspaces = import ../_workspaces.nix;
+      workspaceIds = builtins.attrNames workspaces;
       nu = lib.getExe config.programs.nushell.package;
       addWorkspace = id: ''
         sketchybar --add item workspace.${id} left \
-          --set workspace.${id} icon="${glyph (definitions.${id}.icon or "f069")}" label.drawing=off \
-            icon.padding_right=8 drawing=${if builtins.elem id persistent then "on" else "off"} \
+          --set workspace.${id} icon="${glyph workspaces.${id}.icon}" label.drawing=off \
+            icon.padding_right=8 drawing=${if workspaces.${id}.persistent then "on" else "off"} \
             click_script="aerospace workspace ${id}"
       '';
 
@@ -30,7 +31,7 @@
         [ ''${#focused[@]} -gt 0 ] || exit 0
 
         args=()
-        for id in ${toString ids}; do
+        for id in ${toString workspaceIds}; do
           [ -v "focused[$id]" ] && drawing=on || drawing=off
           [ "''${focused[$id]}" = true ] && color=0xff7aa2f7 || color=0xffc0caf5
           args+=(--set "workspace.$id" drawing=$drawing icon.color=$color)
@@ -55,7 +56,7 @@
             --add event aerospace_change \
             --add event music_change com.apple.Music.playerInfo
 
-          ${lib.concatMapStrings addWorkspace ids}
+          ${lib.concatMapStrings addWorkspace workspaceIds}
           sketchybar --add item workspaces left \
             --subscribe workspaces aerospace_change \
             --set workspaces drawing=off updates=on script="${updateWorkspaces}"
