@@ -1,10 +1,5 @@
 [
   {
-    "name": "Todoist",
-    "link": "https://app.todoist.com/app/inbox",
-    "icon": "link"
-  },
-  {
     "name": "Zenn",
     "link": "https://zenn.dev/",
     "icon": "link"

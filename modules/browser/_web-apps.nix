@@ -35,4 +35,10 @@
     origin = "https://www.youtube.com";
     url = "https://www.youtube.com/";
   }
+  {
+    appName = "Todoist";
+    icon = "todoist";
+    origin = "https://app.todoist.com";
+    url = "https://app.todoist.com/app/inbox";
+  }
 ]
