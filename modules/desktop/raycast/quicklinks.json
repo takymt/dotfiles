@@ -1,22 +1,7 @@
 [
   {
-    "name": "Discord",
-    "link": "https://discord.com/channels/@me",
-    "icon": "link"
-  },
-  {
-    "name": "Slack",
-    "link": "https://app.slack.com/client",
-    "icon": "link"
-  },
-  {
     "name": "Todoist",
     "link": "https://app.todoist.com/app/inbox",
-    "icon": "link"
-  },
-  {
-    "name": "X",
-    "link": "https://x.com/home",
     "icon": "link"
   },
   {
@@ -27,16 +12,6 @@
   {
     "name": "Qiita",
     "link": "https://qiita.com/",
-    "icon": "link"
-  },
-  {
-    "name": "YouTube",
-    "link": "https://www.youtube.com/",
-    "icon": "link"
-  },
-  {
-    "name": "Google Calendar",
-    "link": "https://calendar.google.com/",
     "icon": "link"
   },
   {
