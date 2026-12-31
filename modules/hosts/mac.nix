@@ -26,6 +26,7 @@ in
           homeManager.claude-code
           homeManager.claude-desktop
           homeManager.codex
+          homeManager.default-browser
           homeManager.deno
           homeManager.devenv
           homeManager.elan
