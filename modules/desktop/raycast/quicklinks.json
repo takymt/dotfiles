@@ -38,5 +38,10 @@
     "name": "GitHub",
     "link": "https://github.com/takymt",
     "icon": "link"
+  },
+  {
+    "name": "Gmail",
+    "link": "https://mail.google.com/mail/u/0/",
+    "icon": "link"
   }
 ]
