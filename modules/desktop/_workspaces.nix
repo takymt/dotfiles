@@ -2,7 +2,7 @@
   # Home
   "1" = {
     icon = "f015"; # house
-    apps = [ ];
+    apps = [ "com.apple.finder" ];
     persistent = true;
   };
 
